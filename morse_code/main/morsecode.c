@@ -15,6 +15,7 @@ void toMorse(const char *string);
 void flashMorse(char morseCodes[][5], int lengthOfMessage);
 void flashDash(void);
 void flashDot(void);
+void waitSpace(void);
 const char* getString(void);
 
 //for flashDash() and flashDot(), assume the led is off, and turn it back off before the method finishes
@@ -25,7 +26,10 @@ const char* getString(void);
 const char* morseConvert(char letter){
     const char* const MORSE[26] = {"oa", "aooo", "aoao", "aoo", "o", "ooao", "aao", "oooo", "oo", "oaaa", "aoa",
     "oaoo", "aa", "ao", "aaa", "oaao", "aaoa", "oao", "ooo", "a", "ooa", "oooa", "oaa", "aooa", "aoaa", "aaoo"};
-
+    
+    if(letter == ' '){
+        return "s";
+    }
     return MORSE[letter - 65];
 }
 
@@ -68,11 +72,15 @@ void flashMorse(char morseCodes[][5], int lengthOfMessage){
             else if(morseCodes[i][j] == 'a'){
                 flashDash();
             }
-            else{
-                break;
+            else if(morseCodes[i][j] == 's'){
+                waitSpace();
             }
         }
     }
+}
+
+void waitSpace(void){
+    vTaskDelay(pdMS_TO_TICKS(300));
 }
 
 void flashDash(void){

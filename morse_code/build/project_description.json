@@ -1,7 +1,7 @@
 {
     "version":            "1.3",
     "project_name":       "myProject",
-    "project_version":    "efb0050",
+    "project_version":    "16e5874-dirty",
     "project_path":       "C:/Users/torny/Documents/ESP32 Projects/morse_code",
     "idf_path":           "C:/esp/v6.1.1/esp-idf",
     "build_dir":          "C:/Users/torny/Documents/ESP32 Projects/morse_code/build",
